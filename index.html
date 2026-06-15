@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BCC File Management System</title>
+
+```
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+        display: flex;
+        height: 100vh;
+        background-color: #0b1220; /* dark navy background */
+        color: #e6edf7;
+    }
+
+    /* Sidebar */
+    aside {
+        width: 260px;
+        background-color: #0f1b33;
+        border-right: 1px solid #1f2f4a;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .logo {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: #4da3ff;
+        margin-bottom: 10px;
+    }
+
+    .upload-btn {
+        background-color: #1f6feb;
+        color: white;
+        padding: 10px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+        text-align: center;
+    }
+
+    .upload-btn:hover {
+        background-color: #388bfd;
+    }
+
+    .nav-menu {
+        list-style: none;
+    }
+
+    .nav-item {
+        padding: 10px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-bottom: 5px;
+        color: #c9d4e5;
+    }
+
+    .nav-item.active,
+    .nav-item:hover {
+        background-color: #1a2a44;
+        color: #4da3ff;
+    }
+
+    /* Main */
+    main {
+        flex-grow: 1;
+        padding: 30px;
+        overflow-y: auto;
+    }
+
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .search-bar {
+        width: 300px;
+        padding: 8px 12px;
+        border: 1px solid #2a3b5f;
+        border-radius: 6px;
+        background-color: #0f1b33;
+        color: #e6edf7;
+    }
+
+    .section-title {
+        margin-bottom: 15px;
+        color: #cfe3ff;
+    }
+
+    /* Folder Grid */
+    .folder-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 20px;
+        margin-bottom: 40px;
+    }
+
+    .folder-card {
+        background: #0f1b33;
+        padding: 15px;
+        border-radius: 8px;
+        border: 1px solid #1f2f4a;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .folder-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+        border-color: #1f6feb;
+    }
+
+    /* Table */
+    .file-table-container {
+        background: #0f1b33;
+        border-radius: 8px;
+        border: 1px solid #1f2f4a;
+        overflow: hidden;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th, td {
+        padding: 12px 20px;
+        border-bottom: 1px solid #1f2f4a;
+    }
+
+    th {
+        background-color: #14213d;
+        color: #a8c7ff;
+        font-weight: 600;
+    }
+
+    tr:hover {
+        background-color: #14213d;
+    }
+
+    .action-btn {
+        background: none;
+        border: none;
+        color: #ff6b6b;
+        cursor: pointer;
+    }
+
+    .user-profile {
+        color: #c9d4e5;
+    }
+</style>
+```
+
+</head>
+
+<body>
+
+```
+<!-- Sidebar -->
+<aside>
+    <div class="logo">🗂️ BCC File Management System</div>
+
+    <label class="upload-btn">
+        + Upload File
+        <input type="file" id="fileUpload" style="display:none;" multiple>
+    </label>
+
+    <ul class="nav-menu">
+        <li class="nav-item active">📁 All Files</li>
+        <li class="nav-item">⭐ Starred</li>
+        <li class="nav-item">🕒 Recent</li>
+        <li class="nav-item">🗑️ Trash</li>
+    </ul>
+</aside>
+
+<!-- Main -->
+<main>
+    <header>
+        <input type="text" class="search-bar" placeholder="Search files and folders...">
+        <div class="user-profile">Admin</div>
+    </header>
+
+    <h2 class="section-title">Folders</h2>
+    <section class="folder-grid">
+        <div class="folder-card">📁 Documents</div>
+        <div class="folder-card">📁 Images</div>
+        <div class="folder-card">📁 Projects</div>
+        <div class="folder-card">📁 Backups</div>
+    </section>
+
+    <h2 class="section-title">Recent Files</h2>
+    <section class="file-table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Date Modified</th>
+                    <th>Size</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="fileList">
+                <tr>
+                    <td>📄 Q3_Report.pdf</td>
+                    <td>Jun 14, 2026</td>
+                    <td>2.4 MB</td>
+                    <td><button class="action-btn">Delete</button></td>
+                </tr>
+                <tr>
+                    <td>🖼️ Banner_Final.png</td>
+                    <td>Jun 12, 2026</td>
+                    <td>4.1 MB</td>
+                    <td><button class="action-btn">Delete</button></td>
+                </tr>
+                <tr>
+                    <td>📊 Budget_2026.xlsx</td>
+                    <td>May 29, 2026</td>
+                    <td>1.2 MB</td>
+                    <td><button class="action-btn">Delete</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+<script>
+    document.getElementById('fileUpload').addEventListener('change', function(e) {
+        alert(`${e.target.files.length} file(s) selected.`);
+    });
+
+    document.querySelectorAll('.action-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            this.closest('tr').remove();
+        });
+    });
+</script>
+```
+
+</body>
+</html>
